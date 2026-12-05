@@ -7,24 +7,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
   <style>
+    /* 눈누 수성바탕체 웹폰트 */
+    @font-face {
+      font-family: 'SuseongBatang';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2205@1.0/SuseongBatang.woff2') format('woff2');
+      font-weight: normal;
+      font-display: swap;
+    }
+
     :root {
       --pure-white: #FFFFFF;
-      --ink-deep: #182334;       /* 깊은 바다·남색 계열 먹색 */
-      --ink-soft: #3F4C5E;       /* 차분한 남회색 본문 */
-      --ink-muted: #6F7C8F;      /* 은은한 보조 텍스트 */
-      --silver-line: #B8C2CE;    /* 은빛 원형 및 선 */
-      --gold-stitch: #C5A86E;    /* 쌀포대 금색 스티치 */
-      --sea-mist-light: #EAF2F8; /* 옅은 푸른 바다 안개빛 */
-      --sea-blue-soft: #C7DDF0;  /* 맑은 바다 푸른빛 */
-      --sea-navy-mid: #3A608F;   /* 중간 남청빛 */
-      --sea-navy-deep: #1B3354;  /* 깊은 남색 */
-      --pink-deep: #863348;
-      --pink-mist: #F5CCB4;
-      --yellow-deep: #C48A22;
-      --yellow-mist: #DDD3EA;
+      --ink-deep: #1E2530;
+      --ink-soft: #47515E;
+      --ink-muted: #768190;
+      --silver-line: #B8C0CA;
+      --gold-stitch: #C6A769;
+
+      --font-suseong: 'SuseongBatang', 'Noto Serif KR', 'Batang', serif;
+      --font-batang: 'SuseongBatang', 'Noto Serif KR', 'Batang', serif;
+
+      /* 패키지 3종(분홍·파랑·노랑)의 상→하 수직 담채 톤 */
+      --pink-top: #F8D4BE;
+      --pink-bottom: #8E364D;
+
+      --blue-top: #C7E1CE;
+      --blue-bottom: #26456E;
+
+      --yellow-top: #DDD2E8;
+      --yellow-bottom: #C58A24;
     }
 
     * {
@@ -36,32 +48,35 @@
     body {
       background-color: var(--pure-white);
       color: var(--ink-deep);
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.9;
+      font-family: var(--font-batang);
+      line-height: 2.0;
       word-break: keep-all;
       overflow-x: hidden;
       position: relative;
     }
 
-    .serif {
-      font-family: 'Noto Serif KR', serif;
+    .display-font {
+      font-family: var(--font-suseong);
     }
 
-    /* 의미 단위가 중간에 끊기지 않도록 묶어주는 헬퍼 */
+    .body-batang {
+      font-family: var(--font-batang);
+    }
+
     .phrase {
       display: inline-block;
       white-space: nowrap;
     }
 
-    /* 전체 페이지 배경에 은은하게 깔리는 전통 민화 스케치 */
-    .page-minhwa-layer {
+    /* 패키지 사진과 어울리는 맑고 자연광이 감도는 상단 빛 결 */
+    .ambient-light-top {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.16;
+      background:
+        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 250, 243, 0.95) 0%, rgba(255, 255, 255, 0) 75%),
+        linear-gradient(180deg, rgba(248, 238, 226, 0.28) 0%, rgba(255, 255, 255, 0) 26%);
     }
 
     .content-root {
@@ -69,32 +84,66 @@
       z-index: 1;
     }
 
-    /* 1. 상단 쌀포대 금색 스티치 */
-    .rice-sack-top {
+    /* 쌀포대 접힘 & 금색 스티치 매듭 */
+    .rice-fold-header {
       width: 100%;
-      padding: 15px 16px 13px;
-      background: linear-gradient(180deg, rgba(199, 221, 240, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+      padding: 15px 18px 13px;
+      background: linear-gradient(180deg, rgba(246, 236, 224, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
       border-bottom: 1.5px dashed var(--gold-stitch);
       text-align: center;
       font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--ink-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* 2. 히어로 영역: 화이트 바탕에 푸른 바다·남색빛 그라데이션 */
+    .rice-seam-divider {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 0 6px;
+      position: relative;
+      text-align: center;
+    }
+
+    .rice-seam-divider::before {
+      content: "";
+      display: block;
+      width: 100%;
+      border-top: 1px dashed rgba(198, 167, 105, 0.65);
+    }
+
+    .rice-seam-divider::after {
+      content: "";
+      display: block;
+      width: 88%;
+      margin: 3px auto 0;
+      border-top: 1px solid rgba(184, 192, 202, 0.35);
+    }
+
+    /* 히어로: 밝은 공기감과 은빛 엠블럼, 중앙에 자리한 패키지 3종 */
     .hero-wrap {
       position: relative;
-      padding: 88px 20px 96px;
+      padding: 76px 20px 88px;
       text-align: center;
       background: linear-gradient(
         180deg,
-        rgba(199, 221, 240, 0.42) 0%,
-        rgba(225, 238, 248, 0.32) 38%,
+        rgba(248, 234, 223, 0.24) 0%,
+        rgba(225, 237, 246, 0.20) 45%,
         rgba(255, 255, 255, 0) 100%
       );
+    }
+
+    .hero-side-minhwa {
+      position: absolute;
+      top: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1280px, 100%);
+      height: 520px;
+      pointer-events: none;
+      opacity: 0.17;
     }
 
     .emblem-stage {
@@ -102,74 +151,79 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 36px;
-      max-width: 640px;
+      margin: 0 auto 32px;
+      max-width: 620px;
       width: 100%;
     }
 
     .emblem-line {
       flex: 1 1 0;
-      min-width: 28px;
+      min-width: 24px;
       height: 1.5px;
-      background: linear-gradient(90deg, rgba(184, 194, 206, 0.25), var(--silver-line));
+      background: linear-gradient(90deg, rgba(184, 192, 202, 0.2), var(--silver-line));
     }
 
     .emblem-line.right {
-      background: linear-gradient(90deg, var(--silver-line), rgba(184, 194, 206, 0.25));
+      background: linear-gradient(90deg, var(--silver-line), rgba(184, 192, 202, 0.2));
     }
 
     .emblem-circle {
-      width: 124px;
-      height: 124px;
+      width: 120px;
+      height: 120px;
       border-radius: 50%;
       border: 1.5px solid var(--silver-line);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       margin: 0 14px;
-      box-shadow: 0 8px 26px rgba(27, 51, 84, 0.06);
+      box-shadow: 0 8px 24px rgba(30, 37, 48, 0.05);
       flex-shrink: 0;
     }
 
     .emblem-circle .brand-ko {
+      font-family: var(--font-suseong);
       font-size: 1.38rem;
-      font-weight: 500;
-      letter-spacing: 0.2em;
-      padding-left: 0.2em;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      padding-left: 0.18em;
       color: var(--ink-deep);
     }
 
     .emblem-circle .brand-hanja {
+      font-family: var(--font-suseong);
       font-size: 0.72rem;
-      letter-spacing: 0.28em;
-      padding-left: 0.28em;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
       color: var(--ink-muted);
       margin-top: 4px;
     }
 
     .hero-headline {
       position: relative;
-      font-size: 2rem;
-      font-weight: 500;
+      font-family: var(--font-suseong);
+      font-size: 2.05rem;
+      font-weight: 400;
       line-height: 1.55;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
       color: var(--ink-deep);
     }
 
     .hero-sub {
       position: relative;
-      font-size: 1.05rem;
-      line-height: 1.75;
+      font-family: var(--font-batang);
+      font-size: 1.02rem;
+      line-height: 1.8;
       color: var(--ink-soft);
       font-weight: 400;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
     .hero-visual {
-      max-width: 780px;
+      position: relative;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -178,175 +232,198 @@
       height: auto;
       display: block;
       border-radius: 2px;
-      box-shadow: 0 22px 54px rgba(27, 51, 84, 0.09);
+      box-shadow: 0 20px 52px rgba(30, 37, 48, 0.08);
     }
 
-    /* 3. 단일 컬럼 에디토리얼 본문 */
+    /* 단일 컬럼 에디토리얼 본문 */
     .editorial-stream {
-      max-width: 720px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 20px 22px 40px;
+      padding: 16px 22px 24px;
+      position: relative;
     }
 
     .chapter {
-      padding: 60px 0;
+      padding: 58px 0;
+      position: relative;
     }
 
     .chapter-num {
       display: inline-block;
+      font-family: var(--font-batang);
       font-size: 0.78rem;
       letter-spacing: 0.16em;
-      color: var(--sea-navy-mid);
+      color: var(--ink-muted);
       margin-bottom: 10px;
-      font-weight: 500;
     }
 
     .chapter-title {
-      font-size: 1.52rem;
-      font-weight: 500;
-      line-height: 1.45;
-      margin-bottom: 22px;
+      font-family: var(--font-suseong);
+      font-size: 1.56rem;
+      font-weight: 400;
+      line-height: 1.48;
+      margin-bottom: 20px;
       color: var(--ink-deep);
     }
 
     .chapter-text {
+      font-family: var(--font-batang);
       font-size: 1.02rem;
       color: var(--ink-soft);
-      font-weight: 400;
-      line-height: 1.95;
+      line-height: 2.02;
     }
 
-    .brush-divider {
-      width: 100%;
-      max-width: 420px;
-      margin: 6px auto;
-      display: block;
-      opacity: 0.75;
+    /* 패키지 3종의 수직 담채 그라데이션 */
+    .swatch-section {
+      padding: 64px 22px;
+      position: relative;
     }
 
-    /* 4. 세 가지 색과 풍미의 결 */
-    .scent-aura-wrap {
+    .swatch-section.pink-tone {
       background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0) 0%,
-        rgba(214, 232, 246, 0.25) 10%,
-        rgba(245, 204, 180, 0.22) 22%,
-        rgba(134, 51, 72, 0.07) 32%,
-        rgba(222, 236, 248, 0.34) 48%,
-        rgba(58, 96, 143, 0.10) 60%,
-        rgba(232, 241, 249, 0.28) 74%,
-        rgba(221, 211, 234, 0.25) 84%,
-        rgba(196, 138, 34, 0.09) 93%,
+        rgba(248, 212, 190, 0.24) 24%,
+        rgba(142, 54, 77, 0.08) 76%,
         rgba(255, 255, 255, 0) 100%
       );
-      padding: 68px 22px 76px;
     }
 
-    .scent-inner {
-      max-width: 720px;
+    .swatch-section.blue-tone {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(199, 225, 206, 0.24) 24%,
+        rgba(38, 69, 110, 0.09) 76%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    .swatch-section.yellow-tone {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(221, 210, 232, 0.25) 24%,
+        rgba(197, 138, 36, 0.09) 76%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    .swatch-inner {
+      max-width: 700px;
       margin: 0 auto;
+      position: relative;
     }
 
-    .scent-flow-item {
-      padding: 44px 0;
-    }
-
-    .scent-header {
+    .norigae-heading {
       display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .scent-name {
-      font-size: 1.3rem;
-      font-weight: 600;
+    .norigae-charm {
+      width: 22px;
+      height: 30px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .scent-flow-item.pink .scent-name { color: var(--pink-deep); }
-    .scent-flow-item.blue .scent-name { color: var(--sea-navy-deep); }
-    .scent-flow-item.yellow .scent-name { color: #9E6B12; }
+    .swatch-title {
+      font-family: var(--font-suseong);
+      font-size: 1.36rem;
+      font-weight: 400;
+    }
 
-    .scent-symbol {
+    .pink-tone .swatch-title { color: var(--pink-bottom); }
+    .blue-tone .swatch-title { color: var(--blue-bottom); }
+    .yellow-tone .swatch-title { color: #966614; }
+
+    .swatch-motif-meta {
+      font-family: var(--font-batang);
       font-size: 0.9rem;
       color: var(--ink-muted);
-      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      padding-left: 32px;
     }
 
-    .scent-desc {
+    .swatch-desc {
+      font-family: var(--font-batang);
       font-size: 1.02rem;
       color: var(--ink-soft);
-      line-height: 1.95;
+      line-height: 2.02;
+      padding-left: 32px;
     }
 
-    /* 5. 디테일 영역 */
-    .craft-item {
+    .margin-minhwa {
+      position: absolute;
+      right: -120px;
+      top: 18px;
+      width: 110px;
+      height: 150px;
+      pointer-events: none;
+      opacity: 0.24;
+    }
+
+    .craft-block {
       padding: 36px 0;
-      border-top: 1px solid rgba(184, 194, 206, 0.5);
-    }
-
-    .craft-item:last-child {
-      border-bottom: 1px solid rgba(184, 194, 206, 0.5);
     }
 
     .craft-title {
-      font-size: 1.28rem;
-      font-weight: 500;
+      font-family: var(--font-suseong);
+      font-size: 1.3rem;
+      font-weight: 400;
       margin-bottom: 14px;
       color: var(--ink-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* 6. 하단 푸른빛·남색 바다 그라데이션 푸터 */
-    .footer-brush-wrap {
-      position: relative;
-      margin-top: 40px;
-      padding: 104px 20px 68px;
+    .closing-wrap {
+      margin-top: 32px;
+      padding: 76px 20px 64px;
       text-align: center;
-      color: #FFFFFF;
       background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0) 0%,
-        rgba(58, 96, 143, 0.45) 22%,
-        rgba(27, 51, 84, 0.92) 60%,
-        #142742 100%
+        rgba(225, 237, 246, 0.26) 45%,
+        rgba(248, 238, 226, 0.36) 100%
       );
     }
 
-    .footer-brush-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 84px;
-      transform: translateY(-42%);
-      pointer-events: none;
-    }
-
-    .footer-quote {
-      font-size: 1.25rem;
+    .closing-quote {
+      font-family: var(--font-suseong);
+      font-size: 1.28rem;
       font-weight: 400;
       line-height: 1.65;
-      letter-spacing: 0.02em;
-      margin-bottom: 12px;
+      color: var(--ink-deep);
+      margin-bottom: 10px;
     }
 
-    .footer-copy {
-      font-size: 0.76rem;
-      line-height: 1.6;
-      opacity: 0.85;
-      letter-spacing: 0.1em;
+    .closing-sub {
+      font-family: var(--font-batang);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
     }
 
-    /* 모바일 최적화 */
+    @media (max-width: 1020px) {
+      .margin-minhwa {
+        display: none;
+      }
+    }
+
     @media (max-width: 640px) {
-      .rice-sack-top {
+      .rice-fold-header {
         font-size: 0.66rem;
         letter-spacing: 0.08em;
         padding: 14px 12px 12px;
       }
       .hero-wrap {
-        padding: 64px 18px 72px;
+        padding: 58px 18px 68px;
       }
       .emblem-stage {
         max-width: 320px;
@@ -355,107 +432,82 @@
         min-width: 20px;
       }
       .emblem-circle {
-        width: 106px;
-        height: 106px;
+        width: 104px;
+        height: 104px;
         margin: 0 10px;
       }
       .emblem-circle .brand-ko {
-        font-size: 1.2rem;
-        letter-spacing: 0.16em;
-        padding-left: 0.16em;
+        font-size: 1.22rem;
+        letter-spacing: 0.14em;
+        padding-left: 0.14em;
       }
       .emblem-circle .brand-hanja {
         font-size: 0.68rem;
       }
       .hero-headline {
-        font-size: 1.42rem;
+        font-size: 1.46rem;
         line-height: 1.6;
       }
       .hero-sub {
-        font-size: 0.94rem;
-        line-height: 1.75;
-        margin-bottom: 36px;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 34px;
       }
       .chapter {
-        padding: 46px 0;
+        padding: 44px 0;
       }
       .chapter-title {
-        font-size: 1.32rem;
+        font-size: 1.34rem;
+      }
+      .swatch-section {
+        padding: 48px 18px;
+      }
+      .swatch-title {
+        font-size: 1.22rem;
+      }
+      .swatch-motif-meta,
+      .swatch-desc {
+        padding-left: 0;
       }
       .chapter-text,
-      .scent-desc {
+      .swatch-desc {
         font-size: 0.98rem;
-        line-height: 1.9;
+        line-height: 1.96;
       }
-      .scent-flow-item {
-        padding: 34px 0;
-      }
-      .scent-name {
-        font-size: 1.18rem;
-      }
-      .craft-title {
-        font-size: 1.18rem;
-      }
-      .footer-quote {
-        font-size: 1.08rem;
-      }
-      .footer-copy {
-        font-size: 0.7rem;
-        letter-spacing: 0.06em;
+      .closing-quote {
+        font-size: 1.12rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 배경 전체에 은은하게 깔리는 한국 전통 민화 스케치 -->
-  <svg class="page-minhwa-layer" viewBox="0 0 1440 2400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin slice">
-    <!-- 상단 산세 · 구름 · 소나무 스케치 -->
-    <path d="M-40 520 Q 150 260 290 400 T 580 470" stroke="#28466E" stroke-width="1.3"/>
-    <path d="M60 520 Q 210 330 350 430 T 640 510" stroke="#28466E" stroke-width="0.9" stroke-dasharray="4 4"/>
-    <path d="M880 490 Q 1080 230 1240 370 T 1490 450" stroke="#28466E" stroke-width="1.3"/>
-    <path d="M290 170 C 315 145, 360 145, 380 170 C 405 158, 435 170, 430 192 C 405 210, 315 210, 290 192 Z" stroke="#28466E" stroke-width="1"/>
-    <path d="M1010 140 C 1038 115, 1082 115, 1100 140 C 1125 128, 1152 145, 1140 165 C 1112 180, 1032 180, 1010 165 Z" stroke="#28466E" stroke-width="1"/>
-    <path d="M120 660 C 145 590, 205 555, 290 545" stroke="#28466E" stroke-width="1.2"/>
-    <ellipse cx="295" cy="538" rx="54" ry="14" stroke="#28466E" stroke-width="0.9"/>
-
-    <!-- 중상단 모란 · 나비 스케치 -->
-    <circle cx="1180" cy="960" r="46" stroke="#6E3B4A" stroke-width="1"/>
-    <circle cx="1180" cy="960" r="24" stroke="#6E3B4A" stroke-width="0.8"/>
-    <path d="M1134 960 Q 1105 925 1135 905 Q 1165 895 1180 914" stroke="#6E3B4A" stroke-width="0.9"/>
-    <path d="M1226 960 Q 1255 925 1225 905 Q 1195 895 1180 914" stroke="#6E3B4A" stroke-width="0.9"/>
-    <path d="M1065 890 C 1052 872, 1032 875, 1035 892 C 1025 902, 1038 915, 1065 890 Z" stroke="#6E3B4A" stroke-width="0.9"/>
-    <path d="M1065 890 C 1078 872, 1098 875, 1095 892 C 1105 902, 1092 915, 1065 890 Z" stroke="#6E3B4A" stroke-width="0.9"/>
-
-    <!-- 중단 산수 · 물결 스케치 -->
-    <path d="M-30 1480 Q 180 1290 360 1420 T 720 1460" stroke="#28466E" stroke-width="1.2"/>
-    <path d="M90 1540 Q 260 1500 430 1540 T 770 1540" stroke="#28466E" stroke-width="0.9"/>
-
-    <!-- 하단 국화 · 대나무 스케치 -->
-    <circle cx="220" cy="1960" r="38" stroke="#7A6225" stroke-width="1"/>
-    <path d="M220 1922 L 220 1998 M 182 1960 L 258 1960 M 193 1933 L 247 1987 M 247 1933 L 193 1987" stroke="#7A6225" stroke-width="0.8"/>
-    <path d="M1210 1820 L 1210 2120 M 1255 1860 L 1255 2140" stroke="#7A6225" stroke-width="1"/>
-    <path d="M1210 1900 Q 1170 1875 1150 1890 M 1210 1960 Q 1250 1935 1275 1950 M 1255 1930 Q 1215 1905 1195 1920" stroke="#7A6225" stroke-width="0.9"/>
-  </svg>
+  <div class="ambient-light-top"></div>
 
   <div class="content-root">
-    <!-- 상단 쌀포대 금색 스티치 마감 모티브 -->
-    <header class="rice-sack-top serif">
+    <header class="rice-fold-header body-batang">
       HANHAEWON · KOREAN HERITAGE TEA COLLECTION
     </header>
 
-    <!-- 히어로 영역 -->
     <section class="hero-wrap">
+      <svg class="hero-side-minhwa" viewBox="0 0 1280 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M-20 410 Q 110 210 220 320 T 410 380" stroke="#53687E" stroke-width="1.1"/>
+        <path d="M40 420 Q 140 270 250 350" stroke="#53687E" stroke-width="0.8" stroke-dasharray="3 4"/>
+        <path d="M870 390 Q 1020 190 1140 310 T 1300 370" stroke="#53687E" stroke-width="1.1"/>
+        <path d="M180 120 C 200 102, 232 102, 248 120 C 266 110, 290 122, 285 138 C 265 150, 200 150, 180 138 Z" stroke="#53687E" stroke-width="0.9"/>
+        <path d="M980 105 C 1002 88, 1034 88, 1048 105 C 1068 96, 1088 108, 1080 124 C 1058 136, 998 136, 980 124 Z" stroke="#53687E" stroke-width="0.9"/>
+      </svg>
+
       <div class="emblem-stage">
         <span class="emblem-line left"></span>
         <div class="emblem-circle">
-          <span class="brand-ko serif">한해원</span>
-          <span class="brand-hanja serif">韓海原</span>
+          <span class="brand-ko">한해원</span>
+          <span class="brand-hanja">韓海原</span>
         </div>
         <span class="emblem-line right"></span>
       </div>
 
-      <h1 class="hero-headline serif">
+      <h1 class="hero-headline">
         <span class="phrase">바다의 근원(海原)에서 피어난</span><br>
         <span class="phrase">한 잔의 여유, 한해원</span>
       </h1>
@@ -469,78 +521,116 @@
       </div>
     </section>
 
-    <!-- 본문 1: 디자인 컨셉 -->
     <div class="editorial-stream">
       <section class="chapter">
         <span class="chapter-num">01 · DESIGN CONCEPT</span>
-        <h2 class="chapter-title serif">바다의 근원에서 피어난 자연과 품격</h2>
+        <h2 class="chapter-title">바다의 근원에서 피어난 자연과 품격</h2>
         <p class="chapter-text">
           ‘한해원(韓海原)’은 ‘바다의 근원’이라는 이름의 뜻처럼, 깊고 너른 자연의 생명력과 차 한 잔이 주는 고요한 여유를 담아냈습니다. 한국 전통 회화의 수묵 담채화 기법을 현대적으로 풀어내고 한지 질감이 살아있는 종이를 사용해, 차가 지닌 자연 친화적이고 단정한 결을 살렸습니다. 하단의 겹겹이 번지는 붓터치는 대지와 물결의 깊이를, 위쪽으로 맑게 이어지는 색감은 차가 우러나며 퍼지는 은은한 호흡을 상징합니다.
         </p>
       </section>
 
-      <svg class="brush-divider" viewBox="0 0 420 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 16 C 110 8, 290 22, 408 12" stroke="#1B3354" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
-        <path d="M45 21 C 150 15, 270 24, 375 18" stroke="#1B3354" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
-      </svg>
+      <div class="rice-seam-divider"></div>
     </div>
 
-    <!-- 본문 2: 세 가지 색과 풍미의 결 -->
-    <section class="scent-aura-wrap">
-      <div class="scent-inner">
+    <section class="swatch-section pink-tone">
+      <div class="swatch-inner">
+        <svg class="margin-minhwa" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="55" cy="70" r="24" stroke="#8E364D" stroke-width="0.9"/>
+          <circle cx="55" cy="70" r="11" stroke="#8E364D" stroke-width="0.7"/>
+          <path d="M31 70 Q 16 50 32 38 Q 46 32 55 44" stroke="#8E364D" stroke-width="0.8"/>
+          <path d="M79 70 Q 94 50 78 38 Q 64 32 55 44" stroke="#8E364D" stroke-width="0.8"/>
+          <path d="M26 26 C 18 16, 8 18, 10 28 C 4 34, 12 41, 26 26 Z" stroke="#8E364D" stroke-width="0.8"/>
+        </svg>
+
         <span class="chapter-num">02 · THREE COLORS & SCENTS</span>
-        <h2 class="chapter-title serif">세 가지 색과 풍미의 결</h2>
-        <p class="chapter-text">
-          세 가지 패키지는 각기 다른 색감과 전통 소재의 상징으로 차의 분위기와 맛의 결을 은유적으로 전합니다.
+
+        <div class="norigae-heading">
+          <span class="norigae-charm" aria-hidden="true">
+            <svg width="20" height="28" viewBox="0 0 20 28" fill="none">
+              <circle cx="10" cy="4" r="1.5" fill="#C6A769"/>
+              <path d="M10 6 C 6 8, 5 12, 10 14 C 15 12, 14 8, 10 6 Z" fill="#F4C5B2" stroke="#8E364D" stroke-width="0.8"/>
+              <path d="M7 15 L 13 15 L 15 26 L 5 26 Z" fill="#E69A8D" opacity="0.75"/>
+            </svg>
+          </span>
+          <h3 class="swatch-title">분홍의 결</h3>
+        </div>
+
+        <p class="swatch-motif-meta">모란과 나비 문양 · 연꽃 패물 노리개</p>
+        <p class="swatch-desc">
+          진한 붉은빛에서 살구빛으로 맑게 번지는 바탕 위에 화사한 모란꽃과 나비 문양, 그리고 연꽃 패물 노리개가 어우러져 봄의 생기와 부드럽게 감도는 향기를 전합니다.
         </p>
-
-        <div class="scent-flow-item pink">
-          <div class="scent-header">
-            <h3 class="scent-name serif">분홍의 결</h3>
-            <span class="scent-symbol">모란과 나비 문양 · 연꽃 패물 노리개</span>
-          </div>
-          <p class="scent-desc">
-            진한 붉은빛에서 살구빛으로 맑게 번지는 바탕 위에 화사한 모란꽃과 나비 문양, 그리고 연꽃 패물 노리개가 어우러져 봄의 생기와 부드럽게 감도는 향기를 전합니다.
-          </p>
-        </div>
-
-        <div class="scent-flow-item blue">
-          <div class="scent-header">
-            <h3 class="scent-name serif">파랑의 결</h3>
-            <span class="scent-symbol">산과 소나무 문양 · 나비 패물 노리개</span>
-          </div>
-          <p class="scent-desc">
-            깊은 쪽빛에서 푸른 하늘빛으로 이어지는 산과 소나무의 기개, 나비 패물 노리개가 더해져 맑고 깊게 가라앉는 청량함과 여운을 표현합니다.
-          </p>
-        </div>
-
-        <div class="scent-flow-item yellow">
-          <div class="scent-header">
-            <h3 class="scent-name serif">노랑의 결</h3>
-            <span class="scent-symbol">국화와 대나무 문양 · 오리 패물 노리개</span>
-          </div>
-          <p class="scent-desc">
-            따뜻한 황금빛에서 연보라빛으로 물드는 국화와 대나무의 정취, 오리 패물 노리개가 조화를 이루어 마음을 차분히 가라앉히는 고요하고 깊은 풍미를 나타냅니다.
-          </p>
-        </div>
       </div>
     </section>
 
-    <!-- 본문 3: 시그니처 디테일 -->
+    <section class="swatch-section blue-tone">
+      <div class="swatch-inner">
+        <svg class="margin-minhwa" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 110 Q 38 55 62 85 T 104 95" stroke="#26456E" stroke-width="0.9"/>
+          <path d="M24 135 C 32 115, 50 105, 74 102" stroke="#26456E" stroke-width="0.8"/>
+          <ellipse cx="76" cy="100" rx="18" ry="5" stroke="#26456E" stroke-width="0.7"/>
+        </svg>
+
+        <div class="norigae-heading">
+          <span class="norigae-charm" aria-hidden="true">
+            <svg width="20" height="28" viewBox="0 0 20 28" fill="none">
+              <circle cx="10" cy="4" r="1.5" fill="#C6A769"/>
+              <path d="M10 9 C 6 6, 4 9, 6 12 C 4 14, 7 15, 10 13 C 13 15, 16 14, 14 12 C 16 9, 14 6, 10 9 Z" fill="#B8D9EE" stroke="#26456E" stroke-width="0.8"/>
+              <path d="M7 15 L 13 15 L 15 26 L 5 26 Z" fill="#8FBCE0" opacity="0.75"/>
+            </svg>
+          </span>
+          <h3 class="swatch-title">파랑의 결</h3>
+        </div>
+
+        <p class="swatch-motif-meta">산과 소나무 문양 · 나비 패물 노리개</p>
+        <p class="swatch-desc">
+          깊은 쪽빛에서 푸른 하늘빛으로 이어지는 산과 소나무의 기개, 나비 패물 노리개가 더해져 맑고 깊게 가라앉는 청량함과 여운을 표현합니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="swatch-section yellow-tone">
+      <div class="swatch-inner">
+        <svg class="margin-minhwa" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="64" r="18" stroke="#8C6419" stroke-width="0.85"/>
+          <path d="M42 46 L 42 82 M 24 64 L 60 64" stroke="#8C6419" stroke-width="0.7"/>
+          <path d="M84 35 L 84 125 M 96 48 L 96 130" stroke="#8C6419" stroke-width="0.8"/>
+        </svg>
+
+        <div class="norigae-heading">
+          <span class="norigae-charm" aria-hidden="true">
+            <svg width="20" height="28" viewBox="0 0 20 28" fill="none">
+              <circle cx="10" cy="4" r="1.5" fill="#C6A769"/>
+              <path d="M6 12 C 6 9, 9 8, 11 9 L 15 8 L 13 11 C 14 13, 12 14, 9 14 C 7 14, 6 13, 6 12 Z" fill="#F2E4B5" stroke="#966614" stroke-width="0.8"/>
+              <path d="M7 15 L 13 15 L 15 26 L 5 26 Z" fill="#E5CF8C" opacity="0.75"/>
+            </svg>
+          </span>
+          <h3 class="swatch-title">노랑의 결</h3>
+        </div>
+
+        <p class="swatch-motif-meta">국화와 대나무 문양 · 오리 패물 노리개</p>
+        <p class="swatch-desc">
+          따뜻한 황금빛에서 연보라빛으로 물드는 국화와 대나무의 정취, 오리 패물 노리개가 조화를 이루어 마음을 차분히 가라앉히는 고요하고 깊은 풍미를 나타냅니다.
+        </p>
+      </div>
+    </section>
+
     <div class="editorial-stream">
       <section class="chapter">
         <span class="chapter-num">03 · SIGNATURE CRAFT</span>
-        <h2 class="chapter-title serif">정성을 여는 한국적 디테일</h2>
+        <h2 class="chapter-title">정성을 여는 한국적 디테일</h2>
 
-        <div class="craft-item">
-          <h3 class="craft-title serif">정갈함과 쌀포대 마감의 의미</h3>
+        <div class="craft-block">
+          <h3 class="craft-title">정갈함과 쌀포대 마감의 의미</h3>
           <p class="chapter-text">
             패키지 중앙에는 옅은 은빛 테두리의 원형과 양옆으로 이어지는 선 안에 ‘한해원’을 정갈한 서체로 담아, 여백의 미와 브랜드의 중심을 잡았습니다. 상단에는 우리 삶에서 귀한 양식을 담아내던 쌀포대 방식에서 착안한 접힘 마감과 금색 스티치를 더해, 풍요와 정성을 전하는 한국적인 의미를 담았습니다. 패키지를 열기 전까지 단정하게 감싸진 형태가 차를 마시는 시간을 한층 더 귀하게 만들어 줍니다.
           </p>
         </div>
 
-        <div class="craft-item">
-          <h3 class="craft-title serif">절제된 아름다움의 노리개</h3>
+        <div class="rice-seam-divider"></div>
+
+        <div class="craft-block">
+          <h3 class="craft-title">절제된 아름다움의 노리개</h3>
           <p class="chapter-text">
             패키지 상단 접힘 부분 오른쪽에는 전통 장신구 노리개를 모티브로 한 작은 참 장식을 더해 여는 순간까지 한국적인 멋이 이어지도록 했습니다. 자개와 옥의 빛깔을 살린 작은 패물과 가벼운 술을 패키지보다 과하지 않은 크기로 절제해, 정성스러운 선물의 품격을 은은하게 완성했습니다.
           </p>
@@ -548,17 +638,12 @@
       </section>
     </div>
 
-    <!-- 하단 푸른빛·남색 바다 그라데이션 푸터 -->
-    <footer class="footer-brush-wrap">
-      <svg class="footer-brush-svg" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0 95 C 320 40, 680 110, 1080 55 C 1260 32, 1380 48, 1440 60 L 1440 120 L 0 120 Z" fill="#1B3354" opacity="0.45"/>
-        <path d="M0 105 C 420 65, 840 115, 1440 70 L 1440 120 L 0 120 Z" fill="#1B3354" opacity="0.78"/>
-      </svg>
-      <p class="footer-quote serif">
+    <footer class="closing-wrap">
+      <p class="closing-quote">
         <span class="phrase">바다의 근원에서 피어난</span> <span class="phrase">한 잔의 여유, 한해원</span>
       </p>
-      <p class="footer-copy">
-        <span class="phrase">HANHAEWON TEA</span> <span class="phrase">· KOREAN AESTHETIC</span>
+      <p class="closing-sub">
+        <span class="phrase">HANHAEWON TEA</span> <span class="phrase">· KOREAN HERITAGE</span>
       </p>
     </footer>
   </div>
