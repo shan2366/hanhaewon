@@ -19,11 +19,17 @@
 
     :root {
       --pure-white: #FFFFFF;
-      --ink-deep: #1E2530;
-      --ink-soft: #47515E;
-      --ink-muted: #768190;
-      --silver-line: #B8C0CA;
+      --ink-deep: #182536;
+      --ink-soft: #435060;
+      --ink-muted: #718093;
+      --silver-line: #B5C2D1;
       --gold-stitch: #C6A769;
+
+      /* 바다의 근원(海原)을 담은 푸른·쪽빛 계열 */
+      --sea-mist: #EBF3FA;
+      --sea-light: #CFE3F4;
+      --sea-mid: #4B749F;
+      --sea-deep: #1D3B61;
 
       --font-suseong: 'SuseongBatang', 'Noto Serif KR', 'Batang', serif;
       --font-batang: 'SuseongBatang', 'Noto Serif KR', 'Batang', serif;
@@ -68,15 +74,15 @@
       white-space: nowrap;
     }
 
-    /* 패키지 사진과 어울리는 맑고 자연광이 감도는 상단 빛 결 */
+    /* 상단에서 은은하게 퍼지는 맑은 바다 안개빛 */
     .ambient-light-top {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 250, 243, 0.95) 0%, rgba(255, 255, 255, 0) 75%),
-        linear-gradient(180deg, rgba(248, 238, 226, 0.28) 0%, rgba(255, 255, 255, 0) 26%);
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(235, 243, 250, 0.9) 0%, rgba(255, 255, 255, 0) 75%),
+        linear-gradient(180deg, rgba(207, 227, 244, 0.28) 0%, rgba(255, 255, 255, 0) 28%);
     }
 
     .content-root {
@@ -84,11 +90,11 @@
       z-index: 1;
     }
 
-    /* 쌀포대 접힘 & 금색 스티치 매듭 */
+    /* 상단 쌀포대 접힘 & 금색 스티치 매듭 (푸른 바다빛 배경) */
     .rice-fold-header {
       width: 100%;
       padding: 15px 18px 13px;
-      background: linear-gradient(180deg, rgba(246, 236, 224, 0.55) 0%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(180deg, rgba(207, 227, 244, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
       border-bottom: 1.5px dashed var(--gold-stitch);
       text-align: center;
       font-size: 0.72rem;
@@ -119,18 +125,18 @@
       display: block;
       width: 88%;
       margin: 3px auto 0;
-      border-top: 1px solid rgba(184, 192, 202, 0.35);
+      border-top: 1px solid rgba(181, 194, 209, 0.4);
     }
 
-    /* 히어로: 밝은 공기감과 은빛 엠블럼, 중앙에 자리한 패키지 3종 */
+    /* 히어로 영역: 맑은 하늘·바다빛 그라데이션 */
     .hero-wrap {
       position: relative;
       padding: 76px 20px 88px;
       text-align: center;
       background: linear-gradient(
         180deg,
-        rgba(248, 234, 223, 0.24) 0%,
-        rgba(225, 237, 246, 0.20) 45%,
+        rgba(207, 227, 244, 0.36) 0%,
+        rgba(235, 243, 250, 0.26) 48%,
         rgba(255, 255, 255, 0) 100%
       );
     }
@@ -160,11 +166,11 @@
       flex: 1 1 0;
       min-width: 24px;
       height: 1.5px;
-      background: linear-gradient(90deg, rgba(184, 192, 202, 0.2), var(--silver-line));
+      background: linear-gradient(90deg, rgba(181, 194, 209, 0.2), var(--silver-line));
     }
 
     .emblem-line.right {
-      background: linear-gradient(90deg, var(--silver-line), rgba(184, 192, 202, 0.2));
+      background: linear-gradient(90deg, var(--silver-line), rgba(181, 194, 209, 0.2));
     }
 
     .emblem-circle {
@@ -178,7 +184,7 @@
       align-items: center;
       justify-content: center;
       margin: 0 14px;
-      box-shadow: 0 8px 24px rgba(30, 37, 48, 0.05);
+      box-shadow: 0 8px 24px rgba(29, 59, 97, 0.06);
       flex-shrink: 0;
     }
 
@@ -232,7 +238,7 @@
       height: auto;
       display: block;
       border-radius: 2px;
-      box-shadow: 0 20px 52px rgba(30, 37, 48, 0.08);
+      box-shadow: 0 20px 52px rgba(29, 59, 97, 0.09);
     }
 
     /* 단일 컬럼 에디토리얼 본문 */
@@ -253,7 +259,7 @@
       font-family: var(--font-batang);
       font-size: 0.78rem;
       letter-spacing: 0.16em;
-      color: var(--ink-muted);
+      color: var(--sea-mid);
       margin-bottom: 10px;
     }
 
@@ -382,16 +388,30 @@
       gap: 8px;
     }
 
+    /* 하단 바다빛·쪽빛 마무리 그라데이션 */
     .closing-wrap {
+      position: relative;
       margin-top: 32px;
-      padding: 76px 20px 64px;
+      padding: 96px 20px 68px;
       text-align: center;
+      color: #FFFFFF;
       background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0) 0%,
-        rgba(225, 237, 246, 0.26) 45%,
-        rgba(248, 238, 226, 0.36) 100%
+        rgba(143, 182, 217, 0.38) 24%,
+        rgba(46, 86, 134, 0.88) 62%,
+        #1D3B61 100%
       );
+    }
+
+    .closing-wave-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      transform: translateY(-40%);
+      pointer-events: none;
     }
 
     .closing-quote {
@@ -399,15 +419,15 @@
       font-size: 1.28rem;
       font-weight: 400;
       line-height: 1.65;
-      color: var(--ink-deep);
+      color: #FFFFFF;
       margin-bottom: 10px;
     }
 
     .closing-sub {
       font-family: var(--font-batang);
       font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.85);
     }
 
     @media (max-width: 1020px) {
@@ -491,11 +511,11 @@
 
     <section class="hero-wrap">
       <svg class="hero-side-minhwa" viewBox="0 0 1280 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M-20 410 Q 110 210 220 320 T 410 380" stroke="#53687E" stroke-width="1.1"/>
-        <path d="M40 420 Q 140 270 250 350" stroke="#53687E" stroke-width="0.8" stroke-dasharray="3 4"/>
-        <path d="M870 390 Q 1020 190 1140 310 T 1300 370" stroke="#53687E" stroke-width="1.1"/>
-        <path d="M180 120 C 200 102, 232 102, 248 120 C 266 110, 290 122, 285 138 C 265 150, 200 150, 180 138 Z" stroke="#53687E" stroke-width="0.9"/>
-        <path d="M980 105 C 1002 88, 1034 88, 1048 105 C 1068 96, 1088 108, 1080 124 C 1058 136, 998 136, 980 124 Z" stroke="#53687E" stroke-width="0.9"/>
+        <path d="M-20 410 Q 110 210 220 320 T 410 380" stroke="#2D5380" stroke-width="1.1"/>
+        <path d="M40 420 Q 140 270 250 350" stroke="#2D5380" stroke-width="0.8" stroke-dasharray="3 4"/>
+        <path d="M870 390 Q 1020 190 1140 310 T 1300 370" stroke="#2D5380" stroke-width="1.1"/>
+        <path d="M180 120 C 200 102, 232 102, 248 120 C 266 110, 290 122, 285 138 C 265 150, 200 150, 180 138 Z" stroke="#2D5380" stroke-width="0.9"/>
+        <path d="M980 105 C 1002 88, 1034 88, 1048 105 C 1068 96, 1088 108, 1080 124 C 1058 136, 998 136, 980 124 Z" stroke="#2D5380" stroke-width="0.9"/>
       </svg>
 
       <div class="emblem-stage">
@@ -639,6 +659,10 @@
     </div>
 
     <footer class="closing-wrap">
+      <svg class="closing-wave-svg" viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0 78 C 360 32, 720 92, 1120 44 C 1280 26, 1380 40, 1440 50 L 1440 100 L 0 100 Z" fill="#2E5686" opacity="0.35"/>
+        <path d="M0 88 C 440 52, 880 96, 1440 60 L 1440 100 L 0 100 Z" fill="#1D3B61" opacity="0.65"/>
+      </svg>
       <p class="closing-quote">
         <span class="phrase">바다의 근원에서 피어난</span> <span class="phrase">한 잔의 여유, 한해원</span>
       </p>
